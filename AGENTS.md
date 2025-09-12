@@ -1,6 +1,7 @@
 # Agent Guidelines for Next.js + MUI Project
 
 ## Build Commands
+
 - `yarn dev` - Start development server with Turbopack
 - `yarn build` - Build production bundle with Turbopack
 - `yarn start` - Start production server
@@ -9,38 +10,58 @@
 ## Code Style Guidelines
 
 ### TypeScript
+
 - Strict mode enabled - use explicit types, no `any`
 - Path aliases: `@/*` maps to `./src/*`
 - Target: ES2017, Module: ESNext
 
 ### Imports
+
 - Use absolute imports with `@/` prefix for internal modules
 - Group imports: React, then external libraries, then internal modules
 - Type imports: `import type { ComponentProps } from 'react'`
 
 ### Naming Conventions
+
 - Components: PascalCase (e.g., `UserProfile`)
 - Functions: camelCase (e.g., `handleSubmit`)
 - Files: kebab-case for components (e.g., `user-profile.tsx`)
 - CSS modules: camelCase classes (e.g., `pageContainer`)
 
-### React Patterns
-- Use functional components with hooks
-- Prefer `const` for component declarations
-- Explicit return types for component props
-- Use `React.ReactNode` for children props
+## Component Structure Rules
 
-### Error Handling
-- Use try/catch for async operations
-- Leverage TypeScript's strict null checks
-- Handle loading/error states in components
+When creating a React component with multiple concerns, organize it using this structure:
 
-### Styling
-- CSS modules for component-specific styles
-- CSS variables for theming (`--foreground`, `--background`)
-- Box-sizing: border-box globally applied
-- Responsive design with CSS media queries
+```bash
+ComponentName/
+├── ComponentName.tsx          # Main component implementation
+├── styles.ts                  # Styled components and styling logic
+├── constants.tsx              # Constants, mappings, and static data
+└── index.ts                   # Public API exports
+```
 
-### ESLint Rules
-- Extends: `next/core-web-vitals`, `next/typescript`
-- Ignores: `node_modules/`, `.next/`, `out/`, `build/`, `next-env.d.ts`
+### File Responsibilities
+
+1. **`ComponentName.tsx`** - Main component file
+   - Contains the React component implementation
+   - Imports and uses styled components from `styles.ts`
+   - Imports constants from `constants.tsx`
+   - Focuses purely on component logic and JSX structure
+
+2. **`styles.ts`** - Styling concerns
+   - Contains all `styled()` components
+   - Imports necessary MUI components for styling
+   - Exports styled components used by the main component
+   - Keeps styling logic separate from component logic
+
+3. **`constants.tsx`** - Static data and mappings
+   - Contains constants, enums, and static data
+   - Includes mappings (like icon mappings, label mappings)
+   - Exports reusable constants
+   - Can include React elements and complex data structures
+
+4. **`index.ts`** - Public API
+   - Re-exports the main component
+   - Re-exports any constants that should be publicly available
+   - Provides a clean import interface for consumers
+   - Acts as the single entry point for the component
