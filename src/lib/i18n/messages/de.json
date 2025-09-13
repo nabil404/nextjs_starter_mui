@@ -1,0 +1,16 @@
+{
+  "common": {
+    "theme": "Thema",
+    "chooseTheme": "Thema wählen",
+    "chooseLanguage": "Sprache wählen",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "ocean": "Ozean",
+    "sunset": "Sonnenuntergang",
+    "forest": "Wald"
+  },
+  "app": {
+    "title": "Next.js MUI Starter DE",
+    "description": "Ein Next.js Starter mit Material-UI und Multi-Theme-Unterstützung"
+  }
+}

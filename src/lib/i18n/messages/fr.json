@@ -1,0 +1,16 @@
+{
+  "common": {
+    "theme": "Thème",
+    "chooseTheme": "Choisir le thème",
+    "chooseLanguage": "Choisir la langue",
+    "light": "Clair",
+    "dark": "Sombre",
+    "ocean": "Océan",
+    "sunset": "Coucher de soleil",
+    "forest": "Forêt"
+  },
+  "app": {
+    "title": "Démarreur Next.js MUI",
+    "description": "Un démarreur Next.js avec Material-UI et support multi-thèmes"
+  }
+}

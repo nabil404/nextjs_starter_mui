@@ -1,0 +1,16 @@
+{
+  "common": {
+    "theme": "Tema",
+    "chooseTheme": "Elegir tema",
+    "chooseLanguage": "Elegir idioma",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "ocean": "Océano",
+    "sunset": "Atardecer",
+    "forest": "Bosque"
+  },
+  "app": {
+    "title": "Iniciador Next.js MUI",
+    "description": "Un iniciador de Next.js con Material-UI y soporte para múltiples temas"
+  }
+}

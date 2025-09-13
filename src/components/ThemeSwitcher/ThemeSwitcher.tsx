@@ -1,19 +1,11 @@
-'use client';
+"use client";
 
-import React from 'react';
-import {
-  Menu,
-  MenuItem,
-  Tooltip,
-} from '@mui/material';
-import { Palette as PaletteIcon } from '@mui/icons-material';
-import { useTheme, ThemeName } from '@/lib/theme';
-import {
-  FloatingContainer,
-  FloatingButton,
-  MenuItemContainer,
-} from './styles';
-import { THEME_ICONS, THEME_LABELS } from './constants';
+import React from "react";
+import { Menu, MenuItem, Tooltip } from "@mui/material";
+import { Palette as PaletteIcon } from "@mui/icons-material";
+import { useTheme, ThemeName } from "@/lib/theme";
+import { FloatingContainer, FloatingButton, MenuItemContainer } from "./styles";
+import { THEME_ICONS, THEME_LABELS } from "./constants";
 
 export const ThemeSwitcher: React.FC = () => {
   const { themeName, setTheme } = useTheme();
@@ -47,12 +39,12 @@ export const ThemeSwitcher: React.FC = () => {
         open={open}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'right',
+          vertical: "bottom",
+          horizontal: "right",
         }}
         transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
+          vertical: "top",
+          horizontal: "right",
         }}
       >
         {Object.entries(THEME_LABELS).map(([theme, label]) => (
@@ -60,6 +52,7 @@ export const ThemeSwitcher: React.FC = () => {
             key={theme}
             onClick={() => handleThemeSelect(theme as ThemeName)}
             selected={themeName === theme}
+            dense
           >
             <MenuItemContainer>
               {THEME_ICONS[theme as ThemeName]}
