@@ -34,8 +34,8 @@ export default async function RootLayout({
   const theme = await getTheme();
   const lang = await getLang();
   return (
-    <html lang={lang}>
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang={lang} className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>
         <NextIntlClientProvider>
           <AppRouterCacheProvider>
             <LanguageProvider defaultLocale={lang}>
