@@ -5,8 +5,8 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v14-appRouter";
 import { NextIntlClientProvider } from "next-intl";
 import { LanguageProvider } from "@/lib/i18n";
 import { getTranslations } from "next-intl/server";
-import { getTheme } from "@/lib/theme/utils";
 import { getLang } from "@/lib/i18n/utils";
+import { getTheme } from "@/lib/theme/actions";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

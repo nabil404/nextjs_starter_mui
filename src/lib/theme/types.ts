@@ -1,6 +1,12 @@
-import { ReactNode } from 'react';
+import { ReactNode } from "react";
 
-export type ThemeName = 'light' | 'dark' | 'ocean' | 'sunset' | 'forest';
+export type ThemeName =
+  | "system"
+  | "light"
+  | "dark"
+  | "ocean"
+  | "sunset"
+  | "forest";
 
 export interface ThemeContextType {
   themeName: ThemeName;

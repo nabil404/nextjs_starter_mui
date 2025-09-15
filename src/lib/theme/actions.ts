@@ -1,8 +1,8 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { DEFAULT_THEME, THEME_STORAGE_KEY } from "./constants";
-import { ThemeName } from "./types";
+import { DEFAULT_THEME, THEME_STORAGE_KEY } from "@/lib/theme/constants";
+import { ThemeName } from "@/lib/theme/types";
 
 export async function setThemeCookie(theme: ThemeName) {
   const store = await cookies();

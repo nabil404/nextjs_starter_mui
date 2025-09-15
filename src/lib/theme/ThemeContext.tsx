@@ -1,12 +1,19 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useMemo,
+} from "react";
 import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
 import { CssBaseline } from "@mui/material";
-import { muiThemes } from "./themes";
 import { DEFAULT_THEME } from "./constants";
 import { ThemeName, ThemeContextType, ThemeProviderProps } from "./types";
-import { setThemeCookie } from "./utils";
+
+import { setThemeCookie } from "@/lib/theme/actions";
+import { muiThemes } from "./themes";
 
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
@@ -14,12 +21,23 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
   children,
   defaultTheme = DEFAULT_THEME,
 }) => {
+  const [isMounted, setIsMounted] = useState(false);
   const [themeName, setThemeName] = useState<ThemeName>(defaultTheme);
 
-  useEffect(() => {
-    if (muiThemes[themeName]) {
-      setThemeCookie(themeName);
+  const resolvedTheme = useMemo(() => {
+    if (isMounted) {
+      if (themeName === "system") {
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        return media.matches ? muiThemes["dark"] : muiThemes["light"];
+      } else {
+        return muiThemes[themeName];
+      }
     }
+  }, [isMounted, themeName]);
+
+  useEffect(() => {
+    setThemeCookie(themeName);
+    setIsMounted(true);
   }, [themeName]);
 
   const setTheme = (theme: ThemeName) => {
@@ -33,10 +51,12 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 
   return (
     <ThemeContext.Provider value={value}>
-      <MuiThemeProvider theme={muiThemes[themeName]}>
-        <CssBaseline />
-        {children}
-      </MuiThemeProvider>
+      {resolvedTheme && (
+        <MuiThemeProvider theme={resolvedTheme}>
+          <CssBaseline />
+          {children}
+        </MuiThemeProvider>
+      )}
     </ThemeContext.Provider>
   );
 };

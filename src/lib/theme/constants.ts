@@ -1,7 +1,14 @@
-import { ThemeName } from './types';
+import { ThemeName } from "./types";
 
-export const THEME_NAMES: ThemeName[] = ['light', 'dark', 'ocean', 'sunset', 'forest'];
+export const THEME_NAMES: ThemeName[] = [
+  "system",
+  "light",
+  "dark",
+  "ocean",
+  "sunset",
+  "forest",
+];
 
-export const THEME_STORAGE_KEY = 'theme';
+export const THEME_STORAGE_KEY = "theme";
 
-export const DEFAULT_THEME: ThemeName = 'light';
+export const DEFAULT_THEME: ThemeName = "system";
