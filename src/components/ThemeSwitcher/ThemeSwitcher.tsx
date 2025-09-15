@@ -1,29 +1,29 @@
-"use client";
+'use client'
 
-import React from "react";
-import { Menu, MenuItem, Tooltip } from "@mui/material";
-import { Palette as PaletteIcon } from "@mui/icons-material";
-import { useTheme, ThemeName } from "@/lib/theme";
-import { FloatingContainer, FloatingButton, MenuItemContainer } from "./styles";
-import { THEME_ICONS, THEME_LABELS } from "./constants";
+import React from 'react'
+import { Menu, MenuItem, Tooltip } from '@mui/material'
+import { Palette as PaletteIcon } from '@mui/icons-material'
+import { useTheme, ThemeName } from '@/lib/theme'
+import { FloatingContainer, FloatingButton, MenuItemContainer } from './styles'
+import { THEME_ICONS, THEME_LABELS } from './constants'
 
 export const ThemeSwitcher: React.FC = () => {
-  const { themeName, setTheme } = useTheme();
-  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
+  const { themeName, setTheme } = useTheme()
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null)
+  const open = Boolean(anchorEl)
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
+    setAnchorEl(event.currentTarget)
+  }
 
   const handleClose = () => {
-    setAnchorEl(null);
-  };
+    setAnchorEl(null)
+  }
 
   const handleThemeSelect = (theme: ThemeName) => {
-    setTheme(theme);
-    handleClose();
-  };
+    setTheme(theme)
+    handleClose()
+  }
 
   return (
     <>
@@ -39,12 +39,12 @@ export const ThemeSwitcher: React.FC = () => {
         open={open}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "right",
+          vertical: 'bottom',
+          horizontal: 'right',
         }}
         transformOrigin={{
-          vertical: "top",
-          horizontal: "right",
+          vertical: 'top',
+          horizontal: 'right',
         }}
       >
         {Object.entries(THEME_LABELS).map(([theme, label]) => (
@@ -62,5 +62,5 @@ export const ThemeSwitcher: React.FC = () => {
         ))}
       </Menu>
     </>
-  );
-};
+  )
+}

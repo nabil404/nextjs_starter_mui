@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react'
 import {
   Brightness6 as BrightnessIcon,
   LightMode as LightModeIcon,
@@ -6,8 +6,8 @@ import {
   Water as OceanIcon,
   WbTwilight as SunsetIcon,
   Park as ForestIcon,
-} from "@mui/icons-material";
-import { ThemeName } from "@/lib/theme";
+} from '@mui/icons-material'
+import { ThemeName } from '@/lib/theme'
 
 export const THEME_ICONS: Record<ThemeName, React.ReactElement> = {
   system: <BrightnessIcon />,
@@ -16,13 +16,13 @@ export const THEME_ICONS: Record<ThemeName, React.ReactElement> = {
   ocean: <OceanIcon />,
   sunset: <SunsetIcon />,
   forest: <ForestIcon />,
-};
+}
 
 export const THEME_LABELS: Record<ThemeName, string> = {
-  system: "System",
-  light: "Light",
-  dark: "Dark",
-  ocean: "Ocean",
-  sunset: "Sunset",
-  forest: "Forest",
-};
+  system: 'System',
+  light: 'Light',
+  dark: 'Dark',
+  ocean: 'Ocean',
+  sunset: 'Sunset',
+  forest: 'Forest',
+}

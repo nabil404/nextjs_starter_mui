@@ -1,30 +1,30 @@
-"use client";
+'use client'
 
-import React from "react";
-import { Menu, MenuItem, Tooltip } from "@mui/material";
-import LanguageIcon from "@mui/icons-material/Language";
-import { FloatingButton, FloatingContainer, MenuItemContainer } from "./styles";
-import { LOCALE_LABELS } from "./constants";
-import { LocaleShortnames } from "@/lib/i18n/types";
-import { useLanguage } from "@/lib/i18n";
+import React from 'react'
+import { Menu, MenuItem, Tooltip } from '@mui/material'
+import LanguageIcon from '@mui/icons-material/Language'
+import { FloatingButton, FloatingContainer, MenuItemContainer } from './styles'
+import { LOCALE_LABELS } from './constants'
+import { LocaleShortnames } from '@/lib/i18n/types'
+import { useLanguage } from '@/lib/i18n'
 
 export function LanguageSwitcher() {
-  const { locale: language, setLocale } = useLanguage();
-  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
+  const { locale: language, setLocale } = useLanguage()
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null)
+  const open = Boolean(anchorEl)
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
+    setAnchorEl(event.currentTarget)
+  }
 
   const handleClose = () => {
-    setAnchorEl(null);
-  };
+    setAnchorEl(null)
+  }
 
   const handleLocaleSelect = (locale: LocaleShortnames) => {
-    setLocale(locale);
-    handleClose();
-  };
+    setLocale(locale)
+    handleClose()
+  }
 
   return (
     <>
@@ -40,12 +40,12 @@ export function LanguageSwitcher() {
         open={open}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: "top",
-          horizontal: "right",
+          vertical: 'top',
+          horizontal: 'right',
         }}
         transformOrigin={{
-          vertical: "bottom",
-          horizontal: "right",
+          vertical: 'bottom',
+          horizontal: 'right',
         }}
       >
         {Object.entries(LOCALE_LABELS).map(([locale, label]) => (
@@ -60,5 +60,5 @@ export function LanguageSwitcher() {
         ))}
       </Menu>
     </>
-  );
+  )
 }
