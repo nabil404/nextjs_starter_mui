@@ -18,7 +18,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 
   useEffect(() => {
     if (muiThemes[themeName]) {
-      setThemeCookie(themeName).then(() => setThemeName(themeName));
+      setThemeCookie(themeName);
     }
   }, [themeName]);
 

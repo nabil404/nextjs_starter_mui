@@ -18,7 +18,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({
   const [language, setLanguage] = useState<LocaleShortnames>(defaultLocale);
 
   useEffect(() => {
-    setLangCookie(language).then(() => setLocale(language));
+    setLangCookie(language);
   }, [language]);
 
   const setLocale = (language: LocaleShortnames) => {
