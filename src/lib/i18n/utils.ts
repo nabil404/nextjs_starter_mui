@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { LOCALE_STORAGE_KEY } from "./constants";
+import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY } from "./constants";
 import { LocaleShortnames } from "./types";
 
 export async function setLangCookie(locale: LocaleShortnames) {
@@ -11,5 +11,7 @@ export async function setLangCookie(locale: LocaleShortnames) {
 
 export async function getLang() {
   const store = await cookies();
-  return store.get(LOCALE_STORAGE_KEY);
+  return (
+    (store.get(LOCALE_STORAGE_KEY)?.value as LocaleShortnames) || DEFAULT_LOCALE
+  );
 }

@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { ThemeName } from "../theme";
 
 export type LocaleShortnames = "en" | "de" | "es" | "fr";
 

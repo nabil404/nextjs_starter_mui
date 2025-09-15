@@ -5,6 +5,8 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v14-appRouter";
 import { NextIntlClientProvider } from "next-intl";
 import { LanguageProvider } from "@/lib/i18n";
 import { getTranslations } from "next-intl/server";
+import { getTheme } from "@/lib/theme/utils";
+import { getLang } from "@/lib/i18n/utils";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,13 +31,15 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const theme = await getTheme();
+  const lang = await getLang();
   return (
-    <html lang="en">
+    <html lang={lang}>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <NextIntlClientProvider>
           <AppRouterCacheProvider>
-            <LanguageProvider defaultLocale="en">
-              <ThemeProvider>{children}</ThemeProvider>
+            <LanguageProvider defaultLocale={lang}>
+              <ThemeProvider defaultTheme={theme}>{children}</ThemeProvider>
             </LanguageProvider>
           </AppRouterCacheProvider>
         </NextIntlClientProvider>
